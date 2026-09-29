@@ -79,7 +79,11 @@ strictly required but saves hours when validating timing.
 
 ### Phase 1 — Schematic capture & review
 
-- Capture in KiCad (open tooling, matches open-hardware intent).
+- The schematic is captured **as code** with SKiDL in
+  [`hardware/cape.py`](hardware/cape.py), which generates a KiCad-compatible
+  netlist (`cape.net`) and BOM (`cape_bom.csv`). See
+  [`hardware/README.md`](hardware/README.md). This keeps the design reviewable
+  and reproducible in-repo without hand-drawing.
 - ~5 functional parts: 74AHCT125, data pull-up, 3-pin meter connector
   (terminal block or JST), BBB 2×23 headers, I²C EEPROM for cape ID.
 - Add protection on the exposed meter lines: series resistors (~220 Ω, limit
