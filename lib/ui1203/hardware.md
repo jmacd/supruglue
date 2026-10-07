@@ -9,9 +9,16 @@
 
 ## Goal
 
-Open-source hardware for water systems: a small, reproducible BeagleBone Black
-cape that interfaces a UI-1203 / Sensus protocol meter to the PRU, so the
-reader in [`ui1203.h`](ui1203.h) can be deployed without breadboard wiring.
+Open-source hardware for water systems: a small, reproducible cape/board that
+interfaces a UI-1203 / Sensus protocol meter to the PRU, so the reader in
+[`ui1203.h`](ui1203.h) can be deployed without breadboard wiring.
+
+Two host boards are first-class targets (the interface circuit is identical on
+both; only the host-header connector and pin enablement differ):
+
+- **BeagleBone Black** (AM335x) — see [`hardware/pinmux.md`](hardware/pinmux.md).
+- **PocketBeagle 2** (AM62x) — see
+  [`hardware/pocketbeagle2.md`](hardware/pocketbeagle2.md).
 
 The circuit itself is tiny (see [the breadboard schematic](sensus_bbb_interface.svg)):
 a 74AHCT125 buffer driving the 5 V clock/power line and a 3.3 V pull-up on the
@@ -26,11 +33,14 @@ Must succeed before any PCB work begins.
 
 - Build the breadboard interface (74AHCT125 + pull-up) per the schematic.
 - Read a real ZENNER Stealth Ultrasonic meter end-to-end with `UI1203_Reader`.
-- **BBB pin assignment:** chosen as **P8_11 (clock out) / P8_15 (data in)** —
-  the lowest-conflict PRU0 pins (R30_15 / R31_15), free on stock images without
-  disabling HDMI/eMMC. Confirm on hardware during bring-up. See
-  [`hardware/pinmux.md`](hardware/pinmux.md) for the rationale and the
-  device-tree / `config-pin` enablement.
+- **Pin assignment (per board):**
+  - **BBB:** P8_11 (clock out) / P8_15 (data in) — lowest-conflict PRU0 pins
+    (R30_15 / R31_15), free on stock images without disabling HDMI/eMMC. See
+    [`hardware/pinmux.md`](hardware/pinmux.md).
+  - **PocketBeagle 2:** P1_29 (clock out) / P1_31 (data in) — PRU0 GPO7 / GPI4
+    on the AM62x (mux mode 5, device-tree overlay only). See
+    [`hardware/pocketbeagle2.md`](hardware/pocketbeagle2.md).
+  - Confirm on hardware during bring-up.
 - Enable those pins. Fastest is `config-pin` (Tier 1); the robust deployment
   path is a kernel-baked pinmux (Tier 3) — both documented in `pinmux.md`.
   Everything downstream (EEPROM contents, silkscreen) depends on this being

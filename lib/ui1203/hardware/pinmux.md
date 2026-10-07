@@ -3,6 +3,10 @@
 > **⚠️ WORK IN PROGRESS / HYPOTHETICAL** — see [`../hardware.md`](../hardware.md).
 > Pin values here are the design intent; confirm on real hardware during the
 > Phase 0 breadboard test.
+>
+> For the **PocketBeagle 2 (AM62x)** target, see
+> [`pocketbeagle2.md`](pocketbeagle2.md) instead — different SoC, pins, and
+> enablement.
 
 Getting pins *electrically connected* on a BeagleBone Black is easy; getting the
 kernel to *enable them with the right mux mode* is the part that trips people up.

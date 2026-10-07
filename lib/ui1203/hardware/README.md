@@ -13,8 +13,10 @@ design service.
 ## Files
 
 - [`cape.py`](cape.py) — the schematic as code (parts, nets, connections).
-- [`pinmux.md`](pinmux.md) — BBB pin choice (P8_11/P8_15) and device-tree /
-  `config-pin` enablement.
+- [`pinmux.md`](pinmux.md) — **BeagleBone Black** pin choice (P8_11/P8_15) and
+  device-tree / `config-pin` enablement.
+- [`pocketbeagle2.md`](pocketbeagle2.md) — **PocketBeagle 2 (AM62x)** variant:
+  pin choice (P1_29/P1_31) and k3 device-tree overlay enablement.
 - `cape.net` — generated KiCad-compatible netlist (import target for layout).
 - `cape_bom.csv` — generated bill of materials.
 
