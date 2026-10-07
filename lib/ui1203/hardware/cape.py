@@ -55,8 +55,8 @@ red = Net("METER_RED")    # clock/power to meter
 green = Net("METER_GRN")  # data from meter (open collector)
 
 # --- Parts -----------------------------------------------------------------
-# BeagleBone Black P9 header (only the pins this cape uses; GPIO pins are
-# PROVISIONAL placeholders until the breadboard test locks the assignment).
+# BeagleBone Black P9 header (only the pins this cape uses). Power & ground
+# come from P9; the meter signals live on the P8 header below.
 p9 = part(
     "BBB_P9_HEADER", "J", "BBB_P9",
     "Connector_PinHeader_2.54mm:PinHeader_2x23_P2.54mm_Vertical",
@@ -65,8 +65,20 @@ p9 = part(
         ("2", "DGND", PWRIN),
         ("3", "VDD_3V3", PWROUT),
         ("7", "SYS_5V", PWROUT),
-        ("11", "GPIO_CLK", OUTPUT),  # provisional: BBB drives CLK out
-        ("12", "GPIO_DATA", INPUT),  # provisional: meter drives DATA in
+    ],
+)
+
+# BeagleBone Black P8 header. Signal pins chosen for lowest conflict across the
+# broad BBB ecosystem: P8_11/P8_15 sit between the eMMC (P8_3-6, P8_20-25) and
+# HDMI (P8_27-46) pin zones, so they are free on stock images without disabling
+# either. They are also the PRU0 R30_15 (out) / R31_15 (in) pins, and double as
+# plain gpio1_13 / gpio1_15 for the non-PRU reader. See pinmux.md.
+p8 = part(
+    "BBB_P8_HEADER", "J", "BBB_P8",
+    "Connector_PinHeader_2.54mm:PinHeader_2x23_P2.54mm_Vertical",
+    [
+        ("11", "P8_11_CLK", OUTPUT),  # PRU0 R30_15 / gpio1_13 -> BBB drives CLK out
+        ("15", "P8_15_DATA", INPUT),  # PRU0 R31_15 / gpio1_15 <- meter drives DATA in
     ],
 )
 
@@ -115,7 +127,7 @@ c1[1] += v5           # decoupling across the buffer supply
 c1[2] += gnd
 
 # --- Clock / power path ----------------------------------------------------
-p9["11"] += clk_3v3
+p8["11"] += clk_3v3   # P8_11 GPIO out
 u1["2"] += clk_3v3    # 1A input
 u1["1"] += gnd        # 1OE active-low -> enabled
 u1["3"] += clk_5v     # 1Y output (5V)
@@ -133,7 +145,7 @@ rs_data[1] += green
 rs_data[2] += data
 r_pu[1] += v3v3         # pull-up to 3.3V keeps GPIO high safe
 r_pu[2] += data
-p9["12"] += data        # BBB GPIO input
+p8["15"] += data        # P8_15 GPIO input
 
 # --- Ground & unused gates -------------------------------------------------
 j_meter["3"] += gnd

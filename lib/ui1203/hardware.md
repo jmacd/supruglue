@@ -26,10 +26,15 @@ Must succeed before any PCB work begins.
 
 - Build the breadboard interface (74AHCT125 + pull-up) per the schematic.
 - Read a real ZENNER Stealth Ultrasonic meter end-to-end with `UI1203_Reader`.
-- **Lock the BBB pin assignment** (clock out, data in) avoiding HDMI/eMMC
-  conflicts and confirming the chosen pins are PRU-drivable.
-- Produce a working **device-tree overlay** for those pins. Everything
-  downstream (EEPROM contents, silkscreen) depends on this being final.
+- **BBB pin assignment:** chosen as **P8_11 (clock out) / P8_15 (data in)** —
+  the lowest-conflict PRU0 pins (R30_15 / R31_15), free on stock images without
+  disabling HDMI/eMMC. Confirm on hardware during bring-up. See
+  [`hardware/pinmux.md`](hardware/pinmux.md) for the rationale and the
+  device-tree / `config-pin` enablement.
+- Enable those pins. Fastest is `config-pin` (Tier 1); the robust deployment
+  path is a kernel-baked pinmux (Tier 3) — both documented in `pinmux.md`.
+  Everything downstream (EEPROM contents, silkscreen) depends on this being
+  final.
 
 #### Phase 0 shopping list
 

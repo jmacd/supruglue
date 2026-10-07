@@ -13,6 +13,8 @@ design service.
 ## Files
 
 - [`cape.py`](cape.py) — the schematic as code (parts, nets, connections).
+- [`pinmux.md`](pinmux.md) — BBB pin choice (P8_11/P8_15) and device-tree /
+  `config-pin` enablement.
 - `cape.net` — generated KiCad-compatible netlist (import target for layout).
 - `cape_bom.csv` — generated bill of materials.
 
@@ -37,8 +39,10 @@ cd lib/ui1203/hardware
   with a 10 kΩ pull-up to 3.3 V (keeps the input at a BBB-safe 3.3 V high).
 - **Protection:** a unidirectional TVS on each exposed meter line (cathode on
   the line, anode to GND) plus a 0.1 µF decoupling cap on the buffer VCC.
-- **Provisional:** the BBB `GPIO_CLK`/`GPIO_DATA` header pin numbers are
-  placeholders until the breadboard test (Phase 0) locks the assignment.
+- **Pins:** signals are on **P8_11 (clock out) / P8_15 (data in)** — the
+  lowest-conflict PRU0 pins; power/ground on P9. See
+  [`pinmux.md`](pinmux.md) for the rationale and device-tree enablement.
+  Confirm on hardware during Phase 0.
 
 ### Expected ERC output
 

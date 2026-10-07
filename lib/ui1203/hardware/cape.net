@@ -2,7 +2,7 @@
   (version "D")
   (design
     (source "cape.py")
-    (date "09/28/2026 09:42 PM")
+    (date "10/06/2026 10:40 PM")
     (tool "SKiDL (2.3.0)")
     (sheet
       (number 1)
@@ -55,7 +55,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "Mf9FOPyhZt")
+          (name "SKiDL Tag") "3MTflnvlxZ")
         (field
           (name "SKiDL Line") "cape.py:42"))
       (libsource
@@ -65,7 +65,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "bd6f327b-3bc9-51a0-937d-9f677ab1276c"))
+      (tstamps "8602f563-5df4-548d-8c01-d83383b2c5e3"))
     (comp
       (ref "D1")
       (value "TVS_uni_5V0")
@@ -79,7 +79,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "0HiJ47J3yr")
+          (name "SKiDL Tag") "1KdV1q2YmV")
         (field
           (name "SKiDL Line") "cape.py:42"))
       (libsource
@@ -89,7 +89,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "1b6b59aa-ee87-51fe-9b2f-eb44bb123034"))
+      (tstamps "bb7a9633-694c-5d95-8dc9-3e4e37ff7dbe"))
     (comp
       (ref "D2")
       (value "TVS_uni_3V3")
@@ -103,7 +103,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "WHAzhH2qTQ")
+          (name "SKiDL Tag") "SoZnBO9O5u")
         (field
           (name "SKiDL Line") "cape.py:42"))
       (libsource
@@ -113,7 +113,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "d88a1fa3-e071-55bc-916b-fa8764c69540"))
+      (tstamps "ade08601-d078-5345-a9e4-f3b5fb2c7b3d"))
     (comp
       (ref "J1")
       (value "BBB_P9")
@@ -127,7 +127,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "jVs6DxuEmt")
+          (name "SKiDL Tag") "ojDkW2MR9w")
         (field
           (name "SKiDL Line") "cape.py:42"))
       (libsource
@@ -137,9 +137,33 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "d195edcb-0fd2-56e2-912f-2199736b25a7"))
+      (tstamps "1798ea1e-02da-5ff1-b8b2-e053ec81a009"))
     (comp
       (ref "J2")
+      (value "BBB_P8")
+      (description "")
+      (footprint "Connector_PinHeader_2.54mm:PinHeader_2x23_P2.54mm_Vertical")
+      (fields
+        (field
+          (name "Description"))
+        (field
+          (name "Footprint") "Connector_PinHeader_2.54mm:PinHeader_2x23_P2.54mm_Vertical")
+        (field
+          (name "Datasheet"))
+        (field
+          (name "SKiDL Tag") "KmEj6KGdKP")
+        (field
+          (name "SKiDL Line") "cape.py:42"))
+      (libsource
+        (lib "NO_LIB")
+        (part "BBB_P8_HEADER"))
+      (sheetpath
+        (names "/")
+        (tstamps "/"))
+      (component_classes)
+      (tstamps "e1922089-b7c2-5189-965c-ac1da1858ea1"))
+    (comp
+      (ref "J3")
       (value "SENSUS_3W")
       (description "")
       (footprint "TerminalBlock:TerminalBlock_bornier-3_P5.08mm")
@@ -151,7 +175,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "yRQ1FaBj3j")
+          (name "SKiDL Tag") "6jr3lUhx4Y")
         (field
           (name "SKiDL Line") "cape.py:42"))
       (libsource
@@ -161,7 +185,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "6cca4e4b-0a66-5c4c-8648-ba5cfa288801"))
+      (tstamps "8f5c8141-8c78-5095-b728-8198c8826898"))
     (comp
       (ref "R1")
       (value "10k")
@@ -175,7 +199,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "w36GZPPvua")
+          (name "SKiDL Tag") "xLjzZHz4Sj")
         (field
           (name "SKiDL Line") "cape.py:42"))
       (libsource
@@ -185,7 +209,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "ece73df8-31bd-5676-be90-033ecdbfdc7a"))
+      (tstamps "4bee0037-4de1-596e-b78d-813519f51e9b"))
     (comp
       (ref "R2")
       (value "220")
@@ -199,7 +223,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "xr4St6pR4K")
+          (name "SKiDL Tag") "eGMgHyS_Y2")
         (field
           (name "SKiDL Line") "cape.py:42"))
       (libsource
@@ -209,7 +233,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "3e362d9e-7895-5dc6-b916-1bdbe7d1ce93"))
+      (tstamps "543ba041-68b7-5f1c-b2f9-39f384733c64"))
     (comp
       (ref "R3")
       (value "220")
@@ -223,7 +247,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "1jMsgi5zUI")
+          (name "SKiDL Tag") "4rF64zgRRl")
         (field
           (name "SKiDL Line") "cape.py:42"))
       (libsource
@@ -233,7 +257,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "61c3e04c-d10f-5793-b8a1-ece0364ff682"))
+      (tstamps "7706c754-f6c5-509b-bb09-f24980f0ae11"))
     (comp
       (ref "U1")
       (value "74AHCT125")
@@ -247,7 +271,7 @@
         (field
           (name "Datasheet"))
         (field
-          (name "SKiDL Tag") "mgukbgFkVk")
+          (name "SKiDL Tag") "CILnTPKHaz")
         (field
           (name "SKiDL Line") "cape.py:42"))
       (libsource
@@ -257,7 +281,7 @@
         (names "/")
         (tstamps "/"))
       (component_classes)
-      (tstamps "cf955382-d5b4-564d-9c0c-00824f4951e3")))
+      (tstamps "5ee00fb3-4ebe-5f62-b4fe-041638cea366")))
   (nets
     (net
       (code 1)
@@ -304,7 +328,7 @@
       (name "CLK_3V3")
       (class "Default")
       (node
-        (ref "J1")
+        (ref "J2")
         (pin "11")
         (pintype "OUTPUT"))
       (node
@@ -328,8 +352,8 @@
       (name "DATA")
       (class "Default")
       (node
-        (ref "J1")
-        (pin "12")
+        (ref "J2")
+        (pin "15")
         (pintype "INPUT"))
       (node
         (ref "R1")
@@ -364,7 +388,7 @@
         (pin "2")
         (pintype "POWER-IN"))
       (node
-        (ref "J2")
+        (ref "J3")
         (pin "3")
         (pintype "PASSIVE"))
       (node
@@ -396,7 +420,7 @@
         (pin "2")
         (pintype "PASSIVE"))
       (node
-        (ref "J2")
+        (ref "J3")
         (pin "2")
         (pintype "OPEN-COLLECTOR"))
       (node
@@ -412,7 +436,7 @@
         (pin "2")
         (pintype "PASSIVE"))
       (node
-        (ref "J2")
+        (ref "J3")
         (pin "1")
         (pintype "PASSIVE"))
       (node
