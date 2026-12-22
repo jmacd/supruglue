@@ -1,9 +1,14 @@
 # UI-1203 (Sensus) meter reader
 
 This library reads encoded water meters that speak the **UI-1203 / Sensus
-protocol** (ASCII). The protocol is a plain-GPIO *power-toggle bit-banger*: the
-host toggles power/clock to the meter and reads bits back, decoding 10-bit
-aligned frames with a sliding-window sync.
+protocol** (ASCII). The reader is a PRU *power-toggle bit-banger*: the PRU
+toggles power/clock to the meter and reads bits back, decoding 10-bit aligned
+frames with a sliding-window sync.
+
+Pin I/O target: PRU0 direct I/O (R30 out / R31 in), per
+[`hardware/pinmux.md`](hardware/pinmux.md). The current implementation still
+reaches its pins through `lib/gpio` (the SoC GPIO module over the system bus);
+moving it to R30/R31 is the next step.
 
 Key types in [`ui1203.h`](ui1203.h):
 

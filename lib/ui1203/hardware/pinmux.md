@@ -15,10 +15,10 @@ quickest bench path to the most robust deployment path.
 
 ## Pins
 
-| Signal       | Pin    | PRU function          | Plain GPIO | Direction |
-|--------------|--------|-----------------------|------------|-----------|
-| CLK / PWR    | P8_11  | `pr1_pru0_pru_r30_15` | `gpio1_13` | output (BBB &rarr; buffer &rarr; meter) |
-| DATA         | P8_15  | `pr1_pru0_pru_r31_15` | `gpio1_15` | input (meter &rarr; BBB) |
+| Signal       | Pin    | PRU function          | Direction |
+|--------------|--------|-----------------------|-----------|
+| CLK / PWR    | P8_11  | `pr1_pru0_pru_r30_15` | output (BBB &rarr; buffer &rarr; meter) |
+| DATA         | P8_15  | `pr1_pru0_pru_r31_15` | input (meter &rarr; BBB) |
 
 ### Why these pins (lowest conflict for broad users)
 
@@ -29,11 +29,9 @@ two zones, so they are available on stock images **without disabling HDMI or
 eMMC**, and they don't touch I²C2 (P9_19/P9_20, which is also the cape-ID EEPROM
 bus).
 
-They also serve both reader implementations:
-
-- **PRU bit-banger:** P8_11 = R30_15 (output register), P8_15 = R31_15 (input
-  register) — single-instruction, deterministic toggling/sampling.
-- **Plain GPIO reader:** the same balls are `gpio1_13` / `gpio1_15`.
+They are PRU0 direct I/O pins, which is how the reader drives them: P8_11 =
+R30_15 (output register), P8_15 = R31_15 (input register) — single-instruction,
+deterministic toggling and sampling from the PRU, with no system-bus access.
 
 **Variant caveat:** these are chosen for the standard BeagleBone Black. Board
 variants reserve pins differently (BeagleBone Black Wireless uses extra pins for
@@ -75,7 +73,6 @@ default on current images, so just set the modes after boot:
 ```sh
 config-pin P8_11 pruout   # CLK  -> PRU0 R30_15
 config-pin P8_15 pruin    # DATA <- PRU0 R31_15
-# plain-GPIO reader instead? use:  config-pin P8_11 out  /  config-pin P8_15 in
 ```
 
 Make it persistent with a small systemd unit or an `@reboot` entry if you stay
@@ -126,6 +123,3 @@ Then have the PRU consumer claim the group:
     pinctrl-0 = <&ui1203_pins>;
 };
 ```
-
-For a plain-GPIO (non-PRU) build, use `MUX_MODE7` (gpio) instead of `MUX_MODE6`
-and claim the group from the consuming driver/node.

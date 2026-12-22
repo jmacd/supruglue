@@ -34,10 +34,10 @@ cd lib/ui1203/hardware
 
 ## Design notes
 
-- **CLK/PWR:** BBB 3.3 V GPIO → 74AHCT125 buffer (VCC = 5 V) → 220 Ω series →
+- **CLK/PWR:** BBB 3.3 V PRU0 output (R30_15) → 74AHCT125 buffer (VCC = 5 V) → 220 Ω series →
   meter RED. Buffer `1OE` tied low (enabled); unused gates: inputs low, `/OE`
   high, outputs left floating.
-- **DATA:** meter GREEN (open collector) → 220 Ω series → node → BBB GPIO in,
+- **DATA:** meter GREEN (open collector) → 220 Ω series → node → BBB PRU0 input (R31_15),
   with a 10 kΩ pull-up to 3.3 V (keeps the input at a BBB-safe 3.3 V high).
 - **Protection:** a unidirectional TVS on each exposed meter line (cathode on
   the line, anode to GND) plus a 0.1 µF decoupling cap on the buffer VCC.

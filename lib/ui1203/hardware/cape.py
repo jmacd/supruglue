@@ -71,14 +71,14 @@ p9 = part(
 # BeagleBone Black P8 header. Signal pins chosen for lowest conflict across the
 # broad BBB ecosystem: P8_11/P8_15 sit between the eMMC (P8_3-6, P8_20-25) and
 # HDMI (P8_27-46) pin zones, so they are free on stock images without disabling
-# either. They are also the PRU0 R30_15 (out) / R31_15 (in) pins, and double as
-# plain gpio1_13 / gpio1_15 for the non-PRU reader. See pinmux.md.
+# either. They are the PRU0 R30_15 (out) / R31_15 (in) direct I/O pins the
+# reader drives. See pinmux.md.
 p8 = part(
     "BBB_P8_HEADER", "J", "BBB_P8",
     "Connector_PinHeader_2.54mm:PinHeader_2x23_P2.54mm_Vertical",
     [
-        ("11", "P8_11_CLK", OUTPUT),  # PRU0 R30_15 / gpio1_13 -> BBB drives CLK out
-        ("15", "P8_15_DATA", INPUT),  # PRU0 R31_15 / gpio1_15 <- meter drives DATA in
+        ("11", "P8_11_CLK", OUTPUT),  # PRU0 R30_15 -> BBB drives CLK out
+        ("15", "P8_15_DATA", INPUT),  # PRU0 R31_15 <- meter drives DATA in
     ],
 )
 
